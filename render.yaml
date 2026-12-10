@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: snpro-bot
+    env: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: BOT_MODE
+        value: webhook
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: SNPRO_WEB_URL
+        value: https://snpro-tool.onrender.com
+      - key: ALLOWED_USER_IDS
+        sync: false
+      - key: MAX_ACTIVE_JOBS_PER_USER
+        value: "2"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "10"
+      - key: DATA_DIR
+        value: /var/data/data
+      - key: TMP_DIR
+        value: /var/data/tmp
+      - key: LOG_LEVEL
+        value: INFO
+    disk:
+      name: snpro-bot-data
+      mountPath: /var/data
+      sizeGB: 1
