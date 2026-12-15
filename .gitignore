@@ -22,3 +22,6 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Elastic Beanstalk local config (keep local state out of git)
+.elasticbeanstalk/
